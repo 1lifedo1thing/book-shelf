@@ -14,6 +14,8 @@ and author alone. There is no cover art, no image pipeline, and nothing to licen
 
 ![Book Shelf — browsing the shelf, pulling a book out, and opening it to a spread](docs/demo.gif)
 
+**[Try it live → book-shelf-mu-bice.vercel.app](https://book-shelf-mu-bice.vercel.app)**
+
 Click a book to take it off the shelf; move the pointer to turn it over; click
 again to open it.
 
