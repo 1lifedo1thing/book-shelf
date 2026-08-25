@@ -1197,7 +1197,7 @@ class BookShelf extends HTMLElement {
       // out of the budget — otherwise the element overflows the window by exactly
       // the height of the caption.
       const chrome = host.shadowRoot.querySelector('.readout')?.getBoundingClientRect().height || 0
-      const cap = window.innerHeight * (parseFloat(host.getAttribute('max-vh')) || 0.74) - chrome
+      const cap = window.innerHeight * (parseFloat(host.getAttribute('max-vh')) || 0.70) - chrome
       // Fit the case to whichever runs out first — the column it sits in, or the
       // window itself — then give the box exactly those dimensions.
       // Full-bleed box, case centred inside it. Sizing the box to the case aspect

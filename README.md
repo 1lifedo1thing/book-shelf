@@ -19,8 +19,8 @@ and author alone. There is no cover art, no image pipeline, and nothing to licen
 Click a book to take it off the shelf; move the pointer to turn it over; click
 again to open it.
 
-Two shelves ship in the demo: the books I've actually read, and my own work bound
-as books. Same component, different list.
+The demo shelves the books I've actually read. Point the component at any list of
+titles and it becomes that shelf instead.
 
 ## What it does
 
@@ -63,8 +63,8 @@ defaults to `mind`. `series` makes a run match.
 | field | required | what it does |
 | --- | --- | --- |
 | `title` | yes | spine, cover, title page |
-| `author` | yes | spine foot and title page. On work, put the **stack** here |
-| `genre` | no | palette; defaults to `mind`. `work` is bound, never jacketed |
+| `author` | yes | spine foot and title page |
+| `genre` | no | palette; defaults to `mind`. `work` is bound, never jacketed — use it for anything that is not a published book |
 | `series` | no | books sharing one are bound alike and kept on the same shelf |
 | `coverId` | no | Open Library cover id, written by `scripts/bake-covers.mjs` |
 | `note` | no | prose on the right-hand page of the spread |
@@ -76,7 +76,7 @@ defaults to `mind`. `series` makes a run match.
 | --- | --- | --- |
 | `label` | `Bookshelf` | accessible name for the shelf region |
 | `covers` | *(off)* | `openlibrary` enables jacket lookup for books with no `coverId` |
-| `max-vh` | `0.74` | tallest the component may grow, as a share of the window |
+| `max-vh` | `0.70` | tallest the component may grow, as a share of the window |
 
 ### Events
 
@@ -123,6 +123,8 @@ and nothing else.
 node scripts/bake-covers.mjs src/catalog.js READING
 ```
 
+It skips anything with `genre: 'work'`.
+
 Measured, on this shelf:
 
 | path | time to jacket |
@@ -154,9 +156,9 @@ Doing this at bake time costs nothing at runtime.
 already multilingual; `cover_i` remains whatever edition happens to be first,
 regularly Portuguese or Polish. The English jacket only exists at edition level.
 
-**Work is never jacketed.** "Monodoro" and "Swatch Rack" are not published books,
-so any match Open Library returns would print a stranger's cover onto your own
-project. Guarded in both the bake script and the runtime.
+**`genre: 'work'` is never jacketed.** A project name is not a book title, so any
+match Open Library returns is a stranger's cover printed onto something that is
+not theirs. Guarded in both the bake script and the runtime.
 
 ## Development
 
@@ -172,12 +174,10 @@ npm run build:site # site-dist/ for deployment
 - The link on the spread is painted into the page texture, so it is readable and
   announced to screen readers but not clickable. A real anchor needs a small HTML
   layer positioned over the canvas.
-- The reading shelf's spread is thin: those books carry title and author only, so
-  it opens onto a title page and a sparse facing page. The work shelf, which has
-  notes and links, earns its spread.
+- The spread is thin for books carrying only a title and author — it opens onto a
+  title page and a sparse facing page. Books with `note` and `link` fill it.
 - Seven books have no usable cover and use their generated binding — mostly manga,
   comics anthologies and small-press non-fiction.
-- Two work-shelf books still visually intersect at a run boundary.
 - Touch scrubbing along the shelf is not implemented; pointer and keyboard only.
 
 ## Credits

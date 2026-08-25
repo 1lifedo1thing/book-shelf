@@ -22,22 +22,13 @@
         </p>
       </header>
 
-      <p class="shelf-label">Things I've read</p>
       <book-shelf label="Books Justin has read" covers="openlibrary"></book-shelf>
-
-      <p class="shelf-label">Things I've made</p>
-      <book-shelf id="work" label="Justin's work, bound as books"></book-shelf>
 
       <footer class="demo-footer">
         <code>&lt;book-shelf&gt;&lt;/book-shelf&gt;</code>
         <span>Arrow keys browse · Enter pulls a book · Esc shelves it</span>
       </footer>
     </main>
-    <script type="module">
-      import './src/book-shelf.js'
-      import { WORK } from './src/work.js'
-      // Same component, a different list. That is the whole claim.
-      document.querySelector('#work').books = WORK
-    </script>
+    <script type="module" src="/src/book-shelf.js"></script>
   </body>
 </html>
