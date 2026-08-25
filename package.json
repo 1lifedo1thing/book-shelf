@@ -1,0 +1,19 @@
+{
+  "name": "book-shelf",
+  "version": "0.1.0",
+  "description": "A tactile Three.js bookshelf Web Component. Procedural bindings, no cover art.",
+  "type": "module",
+  "files": ["dist", "README.md"],
+  "exports": { ".": "./dist/book-shelf.js" },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "build:site": "vite build --config vite.site.config.js",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "keywords": ["web-component", "threejs", "bookshelf", "library", "procedural"],
+  "author": "Justin Finkelman (https://finktheartist.tech)",
+  "license": "MIT",
+  "dependencies": { "three": "^0.185.0" },
+  "devDependencies": { "playwright": "^1.62.1", "vite": "^8.2.1" }
+}

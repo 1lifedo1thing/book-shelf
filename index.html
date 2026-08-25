@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#efe9dd" />
+    <meta name="description" content="Book Shelf — a tactile bookshelf Web Component with procedurally bound books." />
+    <title>Book Shelf — Three.js Web Component</title>
+    <link rel="stylesheet" href="/src/demo.css" />
+  </head>
+  <body>
+    <main>
+      <header class="demo-header">
+        <div>
+          <p class="kicker">Web Component / Three.js</p>
+          <h1>Book Shelf</h1>
+        </div>
+        <p class="intro">
+          Every binding here is generated — cloth, foil, board wear and spine type are drawn from the
+          title and author alone. No cover images, nothing to upload. This is my shelf; point it at
+          your list and it becomes yours.
+        </p>
+      </header>
+
+      <p class="shelf-label">Things I've read</p>
+      <book-shelf label="Books Justin has read" covers="openlibrary"></book-shelf>
+
+      <p class="shelf-label">Things I've made</p>
+      <book-shelf id="work" label="Justin's work, bound as books"></book-shelf>
+
+      <footer class="demo-footer">
+        <code>&lt;book-shelf&gt;&lt;/book-shelf&gt;</code>
+        <span>Arrow keys browse · Enter pulls a book · Esc shelves it</span>
+      </footer>
+    </main>
+    <script type="module">
+      import './src/book-shelf.js'
+      import { WORK } from './src/work.js'
+      // Same component, a different list. That is the whole claim.
+      document.querySelector('#work').books = WORK
+    </script>
+  </body>
+</html>
